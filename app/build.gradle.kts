@@ -1,3 +1,6 @@
+import java.util.Properties
+import java.io.FileInputStream
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
@@ -15,6 +18,22 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // --- НОВО: Вчитување на тајни клучеви од local.properties ---
+        val keystoreFile = project.rootProject.file("local.properties")
+        val properties = Properties()
+        if (keystoreFile.exists()) {
+            properties.load(FileInputStream(keystoreFile))
+        }
+
+        // 1. Ова го праќа URL-то во Java кодот (BuildConfig.FIREBASE_DB_URL)
+        val dbUrl = properties.getProperty("FIREBASE_DB_URL") ?: ""
+        buildConfigField("String", "FIREBASE_DB_URL", "\"$dbUrl\"")
+
+        // 2. Ова го праќа API клучот во AndroidManifest.xml (${MAPS_API_KEY})
+        val mapsKey = properties.getProperty("MAPS_API_KEY") ?: ""
+        manifestPlaceholders["MAPS_API_KEY"] = mapsKey
+        // -----------------------------------------------------------
     }
 
     buildTypes {
@@ -32,6 +51,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true // ОВА МОРА ДА Е ВКЛУЧЕНО
     }
 }
 

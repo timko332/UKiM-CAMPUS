@@ -35,7 +35,7 @@ public class LoginFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_login, container, false);
 
         // 1. Initialize Firebase
-        mDatabase = FirebaseDatabase.getInstance().getReference();
+        mDatabase = FirebaseDatabase.getInstance(BuildConfig.FIREBASE_DB_URL).getReference();
 
         // 2. Find Views
         etIndex = view.findViewById(R.id.et_index_login);

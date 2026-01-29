@@ -36,7 +36,7 @@ public class SignupFragment extends Fragment {
         // FIXED: spelling changed from 'singup' to 'signup'
         View view = inflater.inflate(R.layout.fragment_signup, container, false);
 
-        mDatabase = FirebaseDatabase.getInstance().getReference();
+        mDatabase = FirebaseDatabase.getInstance(BuildConfig.FIREBASE_DB_URL).getReference();
 
         // These will only work if the layout above is correct!
         etName = view.findViewById(R.id.et_name_signup);

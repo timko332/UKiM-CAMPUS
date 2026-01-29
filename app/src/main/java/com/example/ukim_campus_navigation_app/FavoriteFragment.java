@@ -39,7 +39,7 @@ public class FavoriteFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_favorite, container, false);
 
         favoritesList = view.findViewById(R.id.favoritesList);
-        db = FirebaseDatabase.getInstance().getReference();
+        db = FirebaseDatabase.getInstance(BuildConfig.FIREBASE_DB_URL).getReference();
 
         SharedPreferences sharedPreferences = getActivity().getSharedPreferences("UserSession", Context.MODE_PRIVATE);
         currentUserId = sharedPreferences.getString("USER_INDEX", null);

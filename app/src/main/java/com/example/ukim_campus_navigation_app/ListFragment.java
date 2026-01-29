@@ -47,7 +47,7 @@ public class ListFragment extends Fragment {
         btnBack = view.findViewById(R.id.btn_back);
         txtFacultyTitle = view.findViewById(R.id.txt_faculty_title);
 
-        db = FirebaseDatabase.getInstance().getReference();
+        db = FirebaseDatabase.getInstance(BuildConfig.FIREBASE_DB_URL).getReference();
 
         if (allFaculties.isEmpty()) {
             fillData();
