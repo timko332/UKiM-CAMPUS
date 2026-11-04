@@ -57,7 +57,6 @@ This project adheres to security best practices:
 
 Developed by **[Your Name]**
 * GitHub: [timko332](https://github.com/timko332)
-* Email: [Your email - optional]
 
 ---
 *This project was created for educational purposes.*
